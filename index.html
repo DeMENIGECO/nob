@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No Open Bin</title>
+
+<style>
+  :root{
+    --orange:#ff7a1a;
+    --dark:#1a1a1a;
+    --white:#ffffff;
+  }
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+  }
+
+  body{
+    background:var(--white);
+    color:var(--dark);
+  }
+
+  /* NAVBAR */
+  header{
+    background:var(--orange);
+    color:white;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .logo{
+    font-weight:bold;
+    font-size:20px;
+  }
+
+  nav ul{
+    display:flex;
+    gap:20px;
+    list-style:none;
+  }
+
+  nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+  }
+
+  nav a:hover{
+    text-decoration:underline;
+  }
+
+  /* HERO */
+  .hero{
+    text-align:center;
+    padding:80px 20px;
+  }
+
+  .hero h1{
+    font-size:40px;
+    color:var(--orange);
+  }
+
+  .hero p{
+    margin-top:10px;
+    font-size:18px;
+  }
+
+  .btn{
+    margin-top:20px;
+    display:inline-block;
+    padding:12px 20px;
+    background:var(--orange);
+    color:white;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+  }
+
+  /* MOBILE MENU */
+  .menu-icon{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+  }
+
+  @media (max-width:768px){
+    nav ul{
+      display:none;
+      flex-direction:column;
+      background:var(--orange);
+      position:absolute;
+      top:60px;
+      right:0;
+      width:200px;
+      padding:15px;
+    }
+
+    nav ul.show{
+      display:flex;
+    }
+
+    .menu-icon{
+      display:block;
+    }
+  }
+
+  /* sidebar mobile */
+nav#sidebar {
+  position: fixed;
+  top: 0;
+  right: -250px; /* nascosto */
+  width: 250px;
+  height: 100vh;
+  background: var(--orange);
+  padding-top: 80px;
+  transition: right 0.3s ease;
+  z-index: 999;
+}
+
+nav#sidebar ul {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+  padding: 0 20px;
+}
+
+nav#sidebar a {
+  color: white;
+  font-size: 18px;
+}
+
+/* quando è attivo */
+nav#sidebar.show {
+  right: 0;
+}
+
+/* hamburger icon */
+.menu-icon {
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+/* desktop: sidebar normale sparisce */
+@media (min-width: 769px) {
+  .menu-icon {
+    display: none;
+  }
+
+  nav#sidebar {
+    position: static;
+    height: auto;
+    width: auto;
+    background: none;
+    padding-top: 0;
+    right: auto;
+  }
+
+  nav#sidebar ul {
+    flex-direction: row;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">No Open Bin</div>
+
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+  <nav id="sidebar">
+    <ul>
+      <li><a href="https://demenigeco.github.io/nob">Home</a></li>
+      <li><a href="https://demenigeco.github.io/nob/download">Download</a></li>
+      <li><a href="https://demenigeco.github.io/nob/docs/">Docs</a></li>
+      <li><a href="https://github.com/DeMENIGECO/NoOpenBin">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>No Open Bin</h1>
+  <p>Un progetto semplice per La distribuzione di programmi semplici.</p>
+  <a class="btn" href="https://github.com/DeMENIGECO/NoOpenBin">GitHub</a>
+  <a class="btn" href="docs/">Docs</a>
+  <a class="btn" href="download">Download</a>
+</section>
+
+<script>
+
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
