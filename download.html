@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Download - No Open Bin</title>
 
+  <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+
+<script>
+  hljs.highlightAll();
+</script>
+  
 <style>
   :root{
     --orange:#ff7a1a;
@@ -169,25 +180,21 @@ nav#sidebar.show {
 }
 
 pre {
-  margin-top: 20px;
-  background: #1e1e1e;
-  color: #00ff99;
-  padding: 20px;
-  border-radius: 12px;
+  margin-top: 25px;
+  border-radius: 14px;
   overflow-x: auto;
+  max-width: 900px;
+  margin-inline: auto;
   text-align: left;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
   box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-  position: relative;
 }
 
-code {
-  font-family: "Courier New", monospace;
-  font-size: 14px;
-  line-height: 1.5;
-  white-space: pre-wrap;
+pre code {
+  display: block;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  font-family: Consolas, monospace;
 }
 
 .copy-btn {
@@ -230,12 +237,10 @@ code {
 <section class="hero">
   <h1>Scarica No Open Bin</h1>
   <p>Per scaricare No Open Bin digita nel terminale:</p>
-  <pre>
-    <code>
-        irm https://raw.githubusercontent.com/DeMENIGECO/NoOpenBin/refs/heads/main/INSTALL.bat -OutFile INSTALL.bat; cmd /c INSTALL.bat
-    </code>
-
-  </pre>
+  
+  <pre><code class="language-powershell">
+irm https://raw.githubusercontent.com/DeMENIGECO/NoOpenBin/refs/heads/main/INSTALL.bat -OutFile INSTALL.bat; cmd /c INSTALL.bat
+</code></pre>
 
        <a class="copy-btn" href="#" onclick="copyCode('irm https://raw.githubusercontent.com/DeMENIGECO/NoOpenBin/refs/heads/main/INSTALL.bat -OutFile INSTALL.bat; cmd /c INSTALL.bat')">
   📋 Copia
